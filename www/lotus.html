@@ -1,0 +1,506 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dashboard – Lotus</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"> 
+<link rel="stylesheet" href="assets/lotus-widget.css?1769405338">
+<style>
+ button.lotus-inline-widget__button {
+    position: relative;
+    top: 2px;font-weight: normal;padding: 12px 60px;
+}
+.lotus-inline-widget__disclaimer {
+    position: absolute;
+    color: #000 !important;
+    background: #fff !important;
+    z-index: 9;
+        font-size: 15px !important;
+    top: -195px;
+    max-width: 94% !important;
+    padding: 30px 12px;
+}
+.lotus-inline-widget__disclaimer-text {
+    margin-bottom: 6px;
+    padding: 10px 15px;
+}
+.lotus-inline-widget__disclaimer-text img {
+    max-width: 75% !important;
+}
+div#lotus-widget-root {
+    margin: 0 auto;
+    text-align: center;
+    width: 95%;
+}
+label.lotus-inline-widget__disclaimer-accept span {
+    font-size: 16px;
+}
+.lotus-inline-widget {
+    width: 100%;
+}
+body{
+  font-family: "Noto Sans", sans-serif;
+  background: url("images/bluered.png") no-repeat center center fixed !important;
+  background-size: cover;
+  color:#fff;
+}
+div#lotus-widget-root {
+    margin: 0 auto;
+}
+.container{
+  width:min(420px,100vw);
+  height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+  position:relative;
+}
+.header{
+  margin-top:60px;
+}
+.header h2{font-size:20px;margin:0;font-weight:600;}
+.header p{margin:4px 0 0;font-size:15px;opacity:.9;}
+
+.donut{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.donut img{
+  width:240px;
+  max-width:80%;
+  height:auto;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));
+}
+
+.lotus{
+  margin-bottom:100px;
+}
+.lotus h1{
+  font-size:28px;
+  font-weight:700;
+  margin:8px 0 0;
+}
+.lotus p{
+  font-size:14px;
+  margin:4px 0 0;
+  letter-spacing:.3px;
+}
+.bottom-nav{
+  width:100%;
+  background:rgba(0,0,0,0.25);
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  padding:10px 0;
+  position:fixed;
+  bottom:0;
+  backdrop-filter:blur(10px);
+}
+.bottom-nav a{
+  flex:1;
+  color:#fff;
+  text-decoration:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  font-size:11px;
+  opacity:.85;
+}
+.bottom-nav a img{
+  width:22px; height:22px; margin-bottom:4px;
+}
+.bottom-nav a.active{opacity:1;}
+.web-badge{
+  position:absolute;
+  top:16px; right:16px;
+  background:#00000055;
+  color:#fff; border-radius:20px;
+  font-size:12px; padding:4px 10px;
+}
+h3,h1,h2,p,span,a{font-family: "Noto Sans", sans-serif;}
+:root { --outer: 160; --ring: 112; --seg: 18; --gap: 82; }
+  body{margin:0;min-height:100svh;display:grid;place-items:center;color:#fff;}
+  .wrap{width:min(100vw, 460px);display:grid;gap:16px}
+  svg{width:100%;height:auto;display:block;border-radius: 50%;}
+  .slice{transform-box:view-box;transform-origin:50% 50%;transition:transform .2s ease, filter .2s ease;cursor:pointer;outline:none}
+  .slice:hover,.slice:focus-visible{transform:scale(1.03)}
+  .slice circle{filter: drop-shadow(0 8px 18px rgba(0,0,0,.28))}
+  .label-icon{pointer-events:none}
+  .center circle{filter: drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+  .info{min-height:96px;padding:14px 16px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12)}
+  .info h3{margin:.1rem 0 .25rem;font-size:18px;font-weight:800}
+  .info p{margin:0;opacity:.86;line-height:1.45}
+  .info.fading{animation:fade .22s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+  elevenlabs-convai {
+    top: 20%;
+}
+div#info {
+    background: transparent;
+    border: none;
+    position: relative;
+    top: 15px;padding-bottom: 0;
+}
+div#info img{width:260px;}
+.screen {
+    background: rgb(255 255 255 / 35%);    border-radius: 0;
+}
+.lotus-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(135deg, #e62aa5, #6a4bff);
+  color: #fff;
+  z-index: 9999;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lotus-fab--active {
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2),
+    0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.lotus-fab:hover {
+  transform: translateY(-2px);
+}
+
+.lotus-fab__icon {
+  font-size: 26px;
+}
+
+/* Panel */
+
+.lotus-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 100px;
+  width: 320px;
+  max-width: 90vw;
+  background: rgba(15, 15, 30, 0.96);
+  color: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(12px);
+}
+
+.lotus-panel__header {
+  padding: 14px 16px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.lotus-panel__title {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.lotus-panel__subtitle {
+  font-size: 11px;
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+.lotus-panel__status {
+  margin-top: 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lotus-panel__status--connected {
+  background: rgba(34, 197, 94, 0.18);
+  color: #bbf7d0;
+}
+
+.lotus-panel__status--connecting {
+  background: rgba(234, 179, 8, 0.2);
+  color: #fee588;
+}
+
+.lotus-panel__status--error {
+  background: rgba(248, 113, 113, 0.22);
+  color: #fecaca;
+}
+
+.lotus-panel__body {
+  padding: 12px 16px;
+  max-height: 160px;
+  overflow: auto;
+  font-size: 13px;
+}
+
+.lotus-panel__placeholder {
+  opacity: 0.6;
+  font-style: italic;
+}
+
+.lotus-panel__message {
+  white-space: pre-wrap;
+}
+
+.lotus-panel__footer {
+  padding: 10px 16px 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.lotus-panel__button {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.lotus-panel__button--primary {
+  background: #fff;
+  color: #111827;
+}
+
+.lotus-panel__button--secondary {
+  background: transparent;
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+}
+.lotus-inline-widget__avatar {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  outline: 0 solid rgba(0, 0, 0, 0.35);
+  outline-offset: -12px;
+  overflow: visible !important;
+  width: 180px !important;
+    height: 180px !important;border:none !important;
+}
+.lotus-inline-widget__button{    padding: 12px 60px;}
+.lotus-inline-widget__avatar video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+  border-radius: inherit;
+}
+
+.lotus-inline-widget__avatar::before,
+.lotus-inline-widget__avatar::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  inset: -15px;
+  border-radius: inherit;
+  background-image: conic-gradient(#00dbde, #fc00ff, #00dbde);
+  animation: rotate 9s linear infinite;
+}
+
+.lotus-inline-widget__avatar::after {
+  filter: blur(2rem);
+  opacity: 0.7;
+}
+
+.lotus-inline-widget__avatar:hover::before,
+.lotus-inline-widget__avatar:hover::after {
+  animation-play-state: paused;
+}
+
+@keyframes rotate {
+  /* from {
+    rotate: 0deg;
+  } */
+
+  to {
+    rotate: 360deg;
+  }
+}
+
+</style>
+<script src="assets/lotus-widget.bundle.js"></script>
+
+</head>
+<body>
+  <div class="screen">
+    <div class="wrap">
+        <div class="info" id="info" style="text-align:center;">
+            <img src="images/lotus-app-logo-with-title.png" alt="Lotus" width="230">
+            <!--p style="text-align:center;font-weight:normal;font-size: 20px;margin-top:0;padding-top:0;line-height: 1;">01/26/2026</p-->
+        </div>
+        <h3 class="text-center align-center"  style="margin-top:5px;text-align:center;font-weight:normal;">Welcome <span style="font-weight:normal;">Zaeem</span><br></h3>
+        <script>
+            window.LOTUS_DYNAMIC = {"user_first_name":"Zaeem","user_last_name":"Rizwan","user_full_name":"Zaeem Rizwan","target_pro_url":"target.html","lotus_video_url":"https:\/\/app.myaligna.com\assets\/lotus-video.mp4","lotus_talking_gif":"https:\/\/app.myaligna.com\assets\/sound-wave.gif","lotus_disclaimer":"\u003Cimg src=\u0022\images\aligna-horizontal-logo-black-1.png\u0022\u003E\u003Cbr\u003EBy using the Aligna Suite, you consent to collection and processing of any audio, text, and usage data to generate responses and improve quality; information is encrypted during use, flushed and deleted at the end of each session, and never stored or sold. Aligna provides general guidance only, not medical, legal, financial, psychological, or emergency advice, and does not engage in political topics; if you are under 16, use with a parent or guardian; continuing accepts our Privacy Policy and Terms."};
+        </script>
+        <div id="lotus-widget-root"></div>
+         
+        <h3 class="text-center align-center" style="text-align:center;font-weight:normal;font-size: 16px;margin-top:2px;">POWERED BY ALIGNA<BR><span style="font-weight:normal;">Intelligent Alignment Technology</span></h3>    
+        
+        <script src="assets/lotus-widget.js?1769405338"></script>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <a href="dashboard.html" class="active">
+      <img src="images/home.png" alt="Home" style="height:auto;"><span>Home</span>
+    </a>
+    <a href="about.html">
+      <img src="images/about.png" alt="About"><span>About</span>
+    </a>
+    <a href="profile.html">
+      <img src="images/user.png" alt="My Account"><span>My Account</span>
+    </a>
+    <a href="contact.html">
+      <img src="images/more.png" alt="More" style="
+    margin-top: 9px;
+    margin-bottom: 10px;height:auto;"><span>More</span>
+    </a>
+  </nav>
+
+
+<script>
+  // Transparent background & shadow removal
+  customElements.whenDefined('elevenlabs-convai').then(() => {
+    const host = document.querySelector('elevenlabs-convai');
+
+    function injectTransparentStyles(root) {
+      const style = document.createElement('style');
+      style.textContent = `
+        :host {
+          background: transparent !important;
+          box-shadow: none !important;
+        }
+        * {
+          background-color: transparent !important;
+          box-shadow: none !important;
+          filter: none !important;
+        }
+        .backdrop, .overlay, .container, .widget, .panel, .card {
+          background: transparent !important;
+          box-shadow: none !important;
+        }
+      `;
+      root.appendChild(style);
+    }
+
+    (function waitForShadow() {
+      if (host && host.shadowRoot) {
+        injectTransparentStyles(host.shadowRoot);
+      } else {
+        setTimeout(waitForShadow, 100);
+      }
+    })();
+
+    const mo = new MutationObserver(muts => {
+      muts.forEach(m => {
+        m.addedNodes.forEach(n => {
+          if (!(n instanceof HTMLElement)) return;
+          if (/(elevenlabs|convai|agent|widget|overlay|backdrop)/i.test(n.className || '') ||
+              /(elevenlabs|convai)/i.test(n.id || '')) {
+            n.style.background = 'transparent';
+            n.style.boxShadow = 'none';
+          }
+          if (n.shadowRoot) injectTransparentStyles(n.shadowRoot);
+        });
+      });
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  });
+</script>
+
+<script>
+  // Floating phone button color customization
+  customElements.whenDefined('elevenlabs-convai').then(() => {
+    const host = document.querySelector('elevenlabs-convai');
+
+    function colorPhoneButton(root) {
+      const style = document.createElement('style');
+      style.textContent = `
+        button, .call-button, .floating-button {
+          background-color: #e6007e !important; /* Aligna pink */
+          border-radius: 12px !important;
+          box-shadow: none !important; /* Removes any inner or drop shadow */
+        }
+        button:hover, .call-button:hover, .floating-button:hover {
+          transform: scale(1.08);
+          transition: transform 0.2s ease-in-out;
+        }
+      `;
+      root.appendChild(style);
+    }
+
+    (function waitForShadow() {
+      if (host && host.shadowRoot) {
+        colorPhoneButton(host.shadowRoot);
+      } else {
+        setTimeout(waitForShadow, 100);
+      }
+    })();
+  });
+</script>
+
+<script>
+  // Apply white background and dim overlay ONLY to the consent dialog
+  customElements.whenDefined('elevenlabs-convai').then(() => {
+    const host = document.querySelector('elevenlabs-convai');
+
+    function styleConsentDialog(root) {
+      const dialogs = root.querySelectorAll('[role="dialog"], .modal, .consent, .ack, .permissions, .privacy');
+
+      dialogs.forEach(dlg => {
+        const text = (dlg.textContent || '').toLowerCase();
+
+        const isConsent =
+          /consent|terms|agree|privacy|policy|record/i.test(text) &&
+          !/talk to interrupt|speak now|listening/i.test(text);
+
+        if (isConsent) {
+          const card =
+            dlg.querySelector('.shadow-md, [class*="card"], [class*="modal"], [class*="dialog"]') || dlg;
+
+          card.style.background = 'rgba(255, 255, 255, 0.96)';
+          card.style.boxShadow = '0 8px 30px rgba(0, 0, 0, 0.35)';
+          card.style.borderRadius = '20px';
+          card.style.padding = '18px';
+
+          const overlay =
+            dlg.parentElement || dlg.closest('.overlay, .backdrop, .layer, [class*="overlay"]');
+
+          if (overlay && overlay !== card) {
+            overlay.style.background = 'rgba(0, 0, 0, 0.55)';
+          }
+        }
+      });
+    }
+
+
+  });
+
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4fb36488e6ba44a780f2c2f757dabed2","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+
+</body>
+</html>

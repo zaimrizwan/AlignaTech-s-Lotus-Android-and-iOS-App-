@@ -1,0 +1,123 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Contact – aligna</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .twocol { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    @media (max-width:460px){ .twocol{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="container"><div class="screen">
+
+  <!-- Top bar -->
+  <div style="display:flex; align-items:center; gap:10px; padding:14px 14px 0;">
+    <a href="#" id="backBtn" aria-label="Home"
+       style="text-decoration:none; font-weight:700; color:#fff;">←</a>
+    <div style="color:#fff; font-weight:700;">Contact</div>
+  </div>
+
+  <section class="form">
+          <form class="panel" method="post" novalidate>
+        <!-- honeypot -->
+        <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none">
+
+        <div class="twocol">
+          <div class="field">
+            <label>First name *</label>
+            <input type="text" name="first_name" value="">
+            <div class="error"></div>
+          </div>
+          <div class="field">
+            <label>Last name *</label>
+            <input type="text" name="last_name" value="">
+            <div class="error"></div>
+          </div>
+        </div>
+
+        <div class="twocol">
+          <div class="field">
+            <label>Email *</label>
+            <input type="email" name="email" value="">
+            <div class="error"></div>
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input type="tel" name="phone" value="">
+          </div>
+        </div>
+
+        <div class="twocol">
+          <div class="field">
+            <label>Country</label>
+            <input type="text" name="country" placeholder="e.g., Canada" value="">
+          </div>
+          <div class="field">
+            <label>Profession / Area of interest</label>
+            <input type="text" name="profession" value="">
+          </div>
+        </div>
+
+        <div class="twocol">
+          <div class="field">
+            <label>Program of interest</label>
+            <select name="program" style="width:100%; border:1px solid #e5e7eb; border-radius:12px; padding:12px 14px; font-size:15px;">
+              <option value="">— Select Program —</option>
+              <option >Aligned Luxury Life</option>
+              <option >Coaching</option>
+              <option >Speaking</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Live event preferences</label>
+            <label style="display:flex; gap:10px; align-items:center; margin-bottom:6px;">
+              <input type="checkbox" name="pref_in_person" > In-person (CA/USA)
+            </label>
+            <label style="display:flex; gap:10px; align-items:center;">
+              <input type="checkbox" name="pref_virtual" > Virtual
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>How did you hear about us?</label>
+          <select name="heard_from" style="width:100%; border:1px solid #e5e7eb; border-radius:12px; padding:12px 14px; font-size:15px;">
+            <option value="">— Please Select —</option>
+            <option >Friend/Colleague</option><option >YouTube</option><option >Podcast</option><option >Event</option><option >Social Media</option><option >Search</option><option >Other</option>          </select>
+        </div>
+
+        <div class="field">
+          <label>Add your message here *</label>
+          <textarea name="message" rows="4" style="width:100%; border:1px solid #e5e7eb; border-radius:12px; padding:12px 14px; font-size:15px; resize:vertical;"></textarea>
+          <div class="error"></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Submit</button>
+        </div>
+
+        <div class="helper center" style="margin-top:10px;">
+          Media inquiries? Email <a class="link" href="/cdn-cgi/l/email-protection#dfacaaafafb0adab9fb2a6beb3b6b8b1bef1bcb0b2"><span class="__cf_email__" data-cfemail="c3b0b6b3b3acb1b783aebaa2afaaa4ada2eda0acae">[email&#160;protected]</span></a>
+        </div>
+      </form>
+      </section>
+
+</div></div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4fb36488e6ba44a780f2c2f757dabed2","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script src="assets/app.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!requireAuth()) return;
+    const back = document.getElementById("backBtn");
+    if (back) back.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.location.href = "dashboard.html";
+    });
+  });
+</script
+</body>
+</html>

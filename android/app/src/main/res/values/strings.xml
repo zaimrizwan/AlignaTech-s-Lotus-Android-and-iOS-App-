@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MyAligna</string>
+    <string name="title_activity_main">MyAligna</string>
+    <string name="package_name">com.myaligna.app</string>
+    <string name="custom_url_scheme">com.myaligna.app</string>
+</resources>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MyAligna</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      try {
+        const isLoggedIn = JSON.parse(localStorage.getItem("is_logged_in")) === true;
+        const auth = JSON.parse(localStorage.getItem("auth") || "null");
+        if (isLoggedIn && auth && auth.access_token) {
+          window.location.replace("dashboard.html");
+        } else {
+          window.location.replace("home.html");
+        }
+      } catch (e) {
+        window.location.replace("home.html");
+      }
+    })();
+  </script>
+</body>
+</html>

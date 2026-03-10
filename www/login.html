@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>aligna – Sign in</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="screen">
+      <div class="topbar">
+        <a class="back" href="home.html">‹ Back</a>
+        <div class="title">Sign in</div>
+        <div style="width:48px"></div>
+      </div>
+
+      <section class="form">
+        <div class="hero" style="height:auto; padding:10px 16px 12px;">
+          <img src="images/logo.png" alt="aligna logo" style="width:130px" />
+          <div class="tagline">Welcome back</div>
+        </div>
+
+        <div class="panel">
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" autocomplete="email" required>
+              <div class="error" id="loginEmailErr" style="display:none"></div>
+            </div>
+
+            <div class="field">
+              <label for="loginPassword">Password</label>
+              <div class="input-wrap">
+                <input type="password" id="loginPassword" autocomplete="current-password" required>
+                <button type="button" class="toggle-pass" id="toggleLoginPass" aria-label="Show password">👁</button>
+              </div>
+              <div class="error" id="loginPassErr" style="display:none"></div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" type="submit" id="loginBtn">Sign in</button>
+            </div>
+
+            <div class="center" style="margin-top:12px">
+              <span class="helper">Don’t have an account?</span>
+              <a class="link" href="register.html">Sign up</a>
+            </div>
+
+            <div class="error" id="loginApiErr" style="display:none; margin-top:12px"></div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    // Password toggle
+    (function(){
+      const btn = document.getElementById('toggleLoginPass');
+      const input = document.getElementById('loginPassword');
+      btn.addEventListener('click', () => {
+        const isPass = input.getAttribute('type') === 'password';
+        input.setAttribute('type', isPass ? 'text' : 'password');
+        btn.setAttribute('aria-label', isPass ? 'Hide password' : 'Show password');
+      });
+    })();
+
+    // Login submit
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      const apiErr = document.getElementById('loginApiErr');
+      apiErr.style.display = 'none';
+
+      try {
+        await MyAligna.login({ email, password });
+      } catch (err) {
+        apiErr.textContent = err.message || 'Login failed';
+        apiErr.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

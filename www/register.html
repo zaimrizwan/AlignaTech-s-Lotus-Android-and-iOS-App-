@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>aligna – Sign up</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="screen">
+      <div class="topbar">
+        <a class="back" href="home.html">‹ Back</a>
+        <div class="title">Sign up</div>
+        <div style="width:48px"></div>
+      </div>
+
+      <section class="form">
+        <div class="hero" style="height:auto; padding:10px 16px 12px;">
+          <img src="images/logo.png" alt="aligna logo" style="width:130px" />
+          <div class="tagline">Create your account</div>
+        </div>
+
+        <div class="panel">
+          <form id="registerForm" novalidate>
+            <div class="field">
+              <label for="firstName">First name</label>
+              <input type="text" id="firstName" autocomplete="given-name" required>
+            </div>
+
+            <div class="field">
+              <label for="lastName">Last name</label>
+              <input type="text" id="lastName" autocomplete="family-name" required>
+            </div>
+
+            <div class="field">
+              <label for="nickname">Nickname</label>
+              <input type="text" id="nickname" autocomplete="nickname">
+            </div>
+
+            <div class="field">
+              <label for="dob">Date of birth</label>
+              <input type="date" id="dob" required>
+            </div>
+
+            <div class="field">
+              <label for="defaultLanguage">Default language</label>
+              <select id="defaultLanguage" required>
+                <option value="English" selected>English</option>
+                <option value="Arabic">Arabic</option>
+                <option value="Spanish">Spanish</option>
+                <option value="French">French</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Chinese">Chinese</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="defaultAgent">Default agent</label>
+              <select id="defaultAgent" required>
+                <option value="Peggy" selected>Peggy</option>
+                <option value="Lotus">Lotus</option>
+                <option value="Denis">Denis</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="regEmail">Email</label>
+              <input type="email" id="regEmail" autocomplete="email" required>
+            </div>
+
+            <div class="field">
+              <label for="regPhone">Phone (optional)</label>
+              <input type="tel" id="regPhone" autocomplete="tel">
+            </div>
+
+            <div class="field">
+              <label for="regPassword">Password</label>
+              <input type="password" id="regPassword" autocomplete="new-password" required>
+            </div>
+
+            <div class="field">
+              <label for="confirmPassword">Confirm password</label>
+              <input type="password" id="confirmPassword" autocomplete="new-password" required>
+            </div>
+
+            <div class="field" style="display:flex; align-items:flex-start; gap:10px;">
+              <input type="checkbox" id="agreeTerms" style="width:auto; margin-top:4px;" required>
+              <label for="agreeTerms" style="margin:0; font-weight:400;">
+                I agree to the <a href="terms.html">Terms</a> &amp; <a href="privacy.html">Privacy</a>
+              </label>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary" type="submit" id="registerBtn">Create account</button>
+            </div>
+
+            <div class="center" style="margin-top:12px">
+              <span class="helper">Already have an account?</span>
+              <a class="link" href="login.html">Sign in</a>
+            </div>
+
+            <div class="error" id="registerApiErr" style="display:none; margin-top:12px"></div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    // Password toggle
+    (function(){
+      const btn = document.getElementById('toggleRegPass');
+      const input = document.getElementById('regPassword');
+      btn.addEventListener('click', () => {
+        const isPass = input.getAttribute('type') === 'password';
+        input.setAttribute('type', isPass ? 'text' : 'password');
+        btn.setAttribute('aria-label', isPass ? 'Hide password' : 'Show password');
+      });
+    })();
+
+    // Register submit
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const password = document.getElementById('regPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const agreeTerms = document.getElementById('agreeTerms').checked;
+        const apiErr = document.getElementById('registerApiErr');
+
+        apiErr.style.display = 'none';
+        apiErr.textContent = '';
+
+        try {
+          if (password.length < 8) {
+            throw new Error('Password must be at least 8 characters.');
+          }
+
+          if (password !== confirmPassword) {
+            throw new Error('Password and confirm password do not match.');
+          }
+
+          if (!agreeTerms) {
+            throw new Error('You must agree to the Terms & Privacy.');
+          }
+
+          const payload = {
+            first_name: document.getElementById('firstName').value.trim(),
+            last_name: document.getElementById('lastName').value.trim(),
+            nickname: document.getElementById('nickname').value.trim() || null,
+            date_of_birth: document.getElementById('dob').value,
+            default_language: document.getElementById('defaultLanguage').value,
+            default_agent: document.getElementById('defaultAgent').value,
+            email: document.getElementById('regEmail').value.trim(),
+            phone: document.getElementById('regPhone').value.trim() || null,
+            password: password,
+            password_confirmation: confirmPassword,
+            accepted_terms: agreeTerms
+          };
+
+          await MyAligna.register(payload);
+        } catch (err) {
+          apiErr.textContent = err.message || 'Registration failed';
+          apiErr.style.display = 'block';
+        }
+      });
+  </script>
+</body>
+</html>

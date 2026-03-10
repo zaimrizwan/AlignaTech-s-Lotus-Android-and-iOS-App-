@@ -1,0 +1,235 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Profile – aligna</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .twocol { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width:460px){ .twocol { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="container"><div class="screen">
+
+  <!-- Top bar -->
+  <div style="display:flex; align-items:center; gap:10px; padding:14px 14px 0;">
+    <a href="dashboard.html" aria-label="Back" style="text-decoration:none; font-weight:700; color:#fff;">←</a>
+    <div style="color:#fff; font-weight:700;">Profile</div>
+  </div>
+
+  <section class="form">
+    <form class="panel" id="profileForm" novalidate>
+      <div class="twocol">
+        <div class="field">
+          <label for="first_name">First name *</label>
+          <input type="text" id="first_name" name="first_name" required>
+        </div>
+        <div class="field">
+          <label for="last_name">Last name *</label>
+          <input type="text" id="last_name" name="last_name" required>
+        </div>
+      </div>
+
+      <div class="twocol">
+        <div class="field">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone">
+        </div>
+      </div>
+
+      <div class="twocol">
+        <div class="field">
+          <label for="nickname">Nickname</label>
+          <input type="text" id="nickname" name="nickname">
+        </div>
+        <div class="field">
+          <label for="date_of_birth">Date of birth</label>
+          <input type="date" id="date_of_birth" name="date_of_birth">
+        </div>
+      </div>
+
+      <div class="twocol">
+        <div class="field">
+          <label for="default_language">Default language</label>
+          <select id="default_language" name="default_language">
+            <option value="English">English</option>
+            <option value="Arabic">Arabic</option>
+            <option value="Spanish">Spanish</option>
+            <option value="French">French</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Chinese">Chinese</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="default_agent">Default agent</label>
+          <select id="default_agent" name="default_agent">
+            <option value="Peggy">Peggy</option>
+            <option value="Lotus">Lotus</option>
+            <option value="Denis">Denis</option>
+          </select>
+        </div>
+      </div>
+
+      <hr style="border:none; border-top:1px solid #eee; margin:12px 0 6px">
+
+      <div class="field">
+        <label style="font-weight:700">Change password (optional)</label>
+        <div class="helper" style="margin-top:4px">Leave blank to keep your current password.</div>
+      </div>
+
+      <div class="field">
+        <label for="current_password">Current password</label>
+        <input type="password" id="current_password" name="current_password" autocomplete="current-password">
+      </div>
+
+      <div class="twocol">
+        <div class="field">
+          <label for="new_password">New password</label>
+          <input type="password" id="new_password" name="new_password" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="confirm_password">Confirm new password</label>
+          <input type="password" id="confirm_password" name="new_password_confirm" autocomplete="new-password">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" id="saveBtn">Save changes</button>
+        <a class="btn btn-outline" href="#" id="cancelBtn">Cancel</a>
+      </div>
+
+      <div class="helper center" id="memberSince" style="margin-top:12px;"></div>
+      <div class="error" id="profileApiErr" style="display:none; margin-top:12px"></div>
+    </form>
+  </section>
+
+</div></div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4fb36488e6ba44a780f2c2f757dabed2","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script src="assets/app.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (!requireAuth()) return;
+
+      const profileForm = document.getElementById("profileForm");
+      const saveBtn = document.getElementById("saveBtn");
+      const cancelBtn = document.getElementById("cancelBtn");
+      const apiErr = document.getElementById("profileApiErr");
+
+      try {
+        const user = Storage.get("auth_user") || await loadMe();
+
+        const setVal = (id, v) => {
+          const el = document.getElementById(id);
+          if (el) el.value = v ?? "";
+        };
+
+        setVal("first_name", user.first_name);
+        setVal("last_name", user.last_name);
+        setVal("email", user.email);
+        setVal("phone", user.phone);
+        setVal("nickname", user.nickname);
+        setVal("date_of_birth", user.date_of_birth);
+        setVal("default_language", user.default_language || "English");
+        setVal("default_agent", user.default_agent || "Peggy");
+
+        const memberSince = document.getElementById("memberSince");
+        if (memberSince && user.created_at) {
+          const d = new Date(user.created_at);
+          memberSince.textContent = `Member since: ${d.toLocaleDateString(undefined, {
+            year: "numeric",
+            month: "short",
+            day: "numeric"
+          })}`;
+        }
+      } catch (err) {
+        apiErr.textContent = err.message || "Failed to load profile.";
+        apiErr.style.display = "block";
+      }
+
+      if (cancelBtn) {
+        cancelBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          window.location.href = "dashboard.html";
+        });
+      }
+
+      if (profileForm) {
+        profileForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          apiErr.style.display = "none";
+          apiErr.textContent = "";
+          saveBtn.disabled = true;
+
+          try {
+            const first_name = document.getElementById("first_name").value.trim();
+            const last_name = document.getElementById("last_name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const nickname = document.getElementById("nickname").value.trim();
+            const date_of_birth = document.getElementById("date_of_birth").value;
+            const default_language = document.getElementById("default_language").value;
+            const default_agent = document.getElementById("default_agent").value;
+
+            const current_password = document.getElementById("current_password").value || "";
+            const new_password = document.getElementById("new_password").value || "";
+            const confirm_password = document.getElementById("confirm_password").value || "";
+
+            if (!first_name || !last_name || !email) {
+              throw new Error("First name, last name, and email are required.");
+            }
+
+            if (new_password || confirm_password || current_password) {
+              if (!current_password) {
+                throw new Error("Current password is required to change password.");
+              }
+              if (new_password.length < 8) {
+                throw new Error("New password must be at least 8 characters.");
+              }
+              if (new_password !== confirm_password) {
+                throw new Error("New password and confirm password do not match.");
+              }
+            }
+
+            const payload = {
+              first_name,
+              last_name,
+              email,
+              phone: phone || null,
+              nickname: nickname || null,
+              date_of_birth: date_of_birth || null,
+              default_language,
+              default_agent
+            };
+
+            if (new_password) {
+              payload.current_password = current_password;
+              payload.password = new_password;
+              payload.password_confirmation = confirm_password;
+            }
+
+            const resp = await updateUser(payload);
+            alert(resp?.message || "Profile updated successfully.");
+
+            const currentUser = Storage.get("auth_user") || {};
+            Storage.set("auth_user", { ...currentUser, ...payload });
+          } catch (err) {
+            apiErr.textContent = err.message || "Update failed.";
+            apiErr.style.display = "block";
+          } finally {
+            saveBtn.disabled = false;
+          }
+        });
+      }
+    });
+</script>
+</body>
+</html>
